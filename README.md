@@ -89,28 +89,6 @@ taskflow-saas/
 - Seeder crea usuario demo: `demo@taskflow.test / password` asociado al workspace generado.
 - Puedes cambiarlo en `WorkspaceDemoSeeder` o deshabilitarlo removiendo el seeder del `DatabaseSeeder`.
 
-## Pruebas
-
-Ejecuta la suite completa dentro del contenedor `app`:
-
-```bash
-docker compose run --rm app php artisan test
-```
-
-Las pruebas usan SQLite en memoria (configurado en `phpunit.xml`).
-
-## Checklist antes de publicar en GitHub (repos público)
-
-1. **Sanitiza variables**: no subas `.env` ni archivos con tokens API. Confirma que `.gitignore` cubre `/.env`, `/node_modules`, `/vendor`, `/storage/app/private`, etc.
-2. **Limpia comentarios sensibles**: busca credenciales, rutas internas o notas personales en controladores, seeders y vistas.
-3. **Revisa logs y dumps**: elimina archivos dentro de `storage/logs`, `dump.sql`, `*.log`, capturas o scripts temporales.
-4. **Actualiza fixtures/demo**: asegúrate de que los seeders no incluyan datos reales. Mantén solo información ficticia.
-5. **Dependencias**: corre `composer install --no-dev` y `npm install --production` para verificar que no haya paquetes faltantes; luego vuelve al estado dev.
-6. **Documenta cambios**: este README debe reflejar fielmente las funcionalidades incluidas. Añade capturas si lo deseas.
-7. **Licencia y contribuciones**: confirma que la licencia (MIT) es la que quieres mostrar y que los nombres/organizaciones mencionados son públicos.
-
-Cumpliendo estos pasos te aseguras de que el repositorio público no exponga secretos ni notas internas.
-
 ## Licencia
 
 Distribuido bajo licencia MIT. Puedes usar TaskFlow para proyectos personales o como base para demos y pruebas técnicas.¡Issues y PRs son bienvenidos!
